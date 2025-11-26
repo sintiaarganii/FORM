@@ -37,6 +37,9 @@
             btnSave = new Button();
             btnBack = new Button();
             lbl_add = new Label();
+            pictureBox_barang = new PictureBox();
+            btn_upload = new Button();
+            ((System.ComponentModel.ISupportInitialize)pictureBox_barang).BeginInit();
             SuspendLayout();
             // 
             // label1
@@ -121,13 +124,34 @@
             lbl_add.Size = new Size(259, 41);
             lbl_add.TabIndex = 9;
             lbl_add.Text = "Add Data Barang";
-            lbl_add.Click += label4_Click;
+            // 
+            // pictureBox_barang
+            // 
+            pictureBox_barang.Location = new Point(669, 116);
+            pictureBox_barang.Name = "pictureBox_barang";
+            pictureBox_barang.Size = new Size(135, 139);
+            pictureBox_barang.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox_barang.TabIndex = 10;
+            pictureBox_barang.TabStop = false;
+            // 
+            // btn_upload
+            // 
+            btn_upload.BackColor = SystemColors.ActiveCaption;
+            btn_upload.Location = new Point(669, 276);
+            btn_upload.Name = "btn_upload";
+            btn_upload.Size = new Size(135, 28);
+            btn_upload.TabIndex = 11;
+            btn_upload.Text = "Upload";
+            btn_upload.UseVisualStyleBackColor = false;
+            btn_upload.Click += btn_upload_Click;
             // 
             // AddBarang
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(926, 450);
+            Controls.Add(btn_upload);
+            Controls.Add(pictureBox_barang);
             Controls.Add(lbl_add);
             Controls.Add(btnBack);
             Controls.Add(btnSave);
@@ -140,6 +164,7 @@
             Name = "AddBarang";
             Text = "AddBarang";
             Load += AddBarang_Load;
+            ((System.ComponentModel.ISupportInitialize)pictureBox_barang).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -155,5 +180,7 @@
         private Button btnSave;
         private Button btnBack;
         private Label lbl_add;
+        public PictureBox pictureBox_barang;
+        private Button btn_upload;
     }
 }

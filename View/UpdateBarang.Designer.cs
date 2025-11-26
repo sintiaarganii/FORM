@@ -37,12 +37,15 @@
             label2 = new Label();
             label1 = new Label();
             lbl_update = new Label();
+            pictureBox_barang = new PictureBox();
+            btn_upload = new Button();
+            ((System.ComponentModel.ISupportInitialize)pictureBox_barang).BeginInit();
             SuspendLayout();
             // 
             // btnBack
             // 
             btnBack.BackColor = SystemColors.ActiveCaption;
-            btnBack.Location = new Point(441, 318);
+            btnBack.Location = new Point(376, 318);
             btnBack.Name = "btnBack";
             btnBack.Size = new Size(94, 29);
             btnBack.TabIndex = 17;
@@ -53,7 +56,7 @@
             // btnSave_update
             // 
             btnSave_update.BackColor = SystemColors.ActiveCaption;
-            btnSave_update.Location = new Point(541, 318);
+            btnSave_update.Location = new Point(479, 318);
             btnSave_update.Name = "btnSave_update";
             btnSave_update.Size = new Size(94, 29);
             btnSave_update.TabIndex = 16;
@@ -63,21 +66,21 @@
             // 
             // txt_nama
             // 
-            txt_nama.Location = new Point(351, 184);
+            txt_nama.Location = new Point(289, 180);
             txt_nama.Name = "txt_nama";
             txt_nama.Size = new Size(284, 27);
             txt_nama.TabIndex = 14;
             // 
             // txt_jml
             // 
-            txt_jml.Location = new Point(351, 236);
+            txt_jml.Location = new Point(289, 236);
             txt_jml.Name = "txt_jml";
             txt_jml.Size = new Size(284, 27);
             txt_jml.TabIndex = 13;
             // 
             // txt_id
             // 
-            txt_id.Location = new Point(351, 125);
+            txt_id.Location = new Point(289, 125);
             txt_id.Name = "txt_id";
             txt_id.Size = new Size(284, 27);
             txt_id.TabIndex = 12;
@@ -87,7 +90,7 @@
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label3.Location = new Point(201, 176);
+            label3.Location = new Point(115, 180);
             label3.Name = "label3";
             label3.Size = new Size(144, 28);
             label3.TabIndex = 11;
@@ -97,7 +100,7 @@
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label2.Location = new Point(201, 232);
+            label2.Location = new Point(115, 232);
             label2.Name = "label2";
             label2.Size = new Size(153, 28);
             label2.TabIndex = 10;
@@ -107,7 +110,7 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label1.Location = new Point(201, 121);
+            label1.Location = new Point(115, 121);
             label1.Name = "label1";
             label1.Size = new Size(95, 28);
             label1.TabIndex = 9;
@@ -123,11 +126,33 @@
             lbl_update.TabIndex = 18;
             lbl_update.Text = "Update Data Barang";
             // 
+            // pictureBox_barang
+            // 
+            pictureBox_barang.Location = new Point(685, 121);
+            pictureBox_barang.Name = "pictureBox_barang";
+            pictureBox_barang.Size = new Size(135, 139);
+            pictureBox_barang.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox_barang.TabIndex = 19;
+            pictureBox_barang.TabStop = false;
+            // 
+            // btn_upload
+            // 
+            btn_upload.BackColor = SystemColors.ActiveCaption;
+            btn_upload.Location = new Point(685, 266);
+            btn_upload.Name = "btn_upload";
+            btn_upload.Size = new Size(135, 28);
+            btn_upload.TabIndex = 20;
+            btn_upload.Text = "Upload";
+            btn_upload.UseVisualStyleBackColor = false;
+            btn_upload.Click += btn_upload_Click;
+            // 
             // UpdateBarang
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(774, 421);
+            ClientSize = new Size(932, 421);
+            Controls.Add(btn_upload);
+            Controls.Add(pictureBox_barang);
             Controls.Add(lbl_update);
             Controls.Add(btnBack);
             Controls.Add(btnSave_update);
@@ -141,6 +166,7 @@
             Name = "UpdateBarang";
             Text = "UpdateBarang";
             Load += UpdateBarang_Load;
+            ((System.ComponentModel.ISupportInitialize)pictureBox_barang).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -156,5 +182,7 @@
         private Label label2;
         private Label label1;
         private Label lbl_update;
+        public PictureBox pictureBox_barang;
+        private Button btn_upload;
     }
 }

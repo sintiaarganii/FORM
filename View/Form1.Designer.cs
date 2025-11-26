@@ -33,6 +33,7 @@
             btn_add = new Button();
             btn_update = new Button();
             btn_delete = new Button();
+            txt_search = new TextBox();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
             // 
@@ -79,6 +80,7 @@
             // 
             // btn_delete
             // 
+            btn_delete.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             btn_delete.Location = new Point(212, 118);
             btn_delete.Name = "btn_delete";
             btn_delete.Size = new Size(94, 29);
@@ -87,11 +89,25 @@
             btn_delete.UseVisualStyleBackColor = true;
             btn_delete.Click += btn_delete_Click;
             // 
+            // txt_search
+            // 
+            txt_search.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            txt_search.Location = new Point(516, 120);
+            txt_search.Multiline = true;
+            txt_search.Name = "txt_search";
+            txt_search.Size = new Size(272, 34);
+            txt_search.TabIndex = 6;
+            txt_search.Text = "   ";
+            txt_search.TextChanged += txt_search_TextChanged;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
+            AutoSize = true;
+            AutoSizeMode = AutoSizeMode.GrowAndShrink;
             ClientSize = new Size(800, 450);
+            Controls.Add(txt_search);
             Controls.Add(btn_delete);
             Controls.Add(btn_update);
             Controls.Add(btn_add);
@@ -99,6 +115,7 @@
             Controls.Add(lbl_data);
             Name = "Form1";
             Text = " ";
+            WindowState = FormWindowState.Maximized;
             Load += Form1_Load;
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             ResumeLayout(false);
@@ -112,5 +129,6 @@
         private Button btn_add;
         private Button btn_update;
         private Button btn_delete;
+        public TextBox txt_search;
     }
 }

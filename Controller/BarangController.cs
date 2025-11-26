@@ -30,16 +30,17 @@ namespace FORM.Controller
 
         /// ======================= INPUT DATA ====================\\\
 
-        public void AddBarang(string Id, string NamaBarang, string JumlahBarang)
+        public void AddBarang(string Id, string NamaBarang, string JumlahBarang, byte[] foto)
         {
-            string addBrg = " INSERT INTO barang (Id, NamaBarang, JumlahBarang) VALUES (@id, @namaBarang, @jumlahBarang)";
+            string addBrg = "INSERT INTO barang (Id, NamaBarang, JumlahBarang, foto) VALUES (@id, @namaBarang, @jumlahBarang, @foto)";
             try
             {
                 cmd = new MySqlConnector.MySqlCommand(addBrg, GetConn());
 
                 cmd.Parameters.Add("@id", MySqlConnector.MySqlDbType.Int32).Value = Id;
                 cmd.Parameters.Add("@namaBarang", MySqlConnector.MySqlDbType.VarChar).Value = NamaBarang;
-                cmd.Parameters.Add("@jumlahBarang", MySqlConnector.MySqlDbType.Int32).Value = JumlahBarang; 
+                cmd.Parameters.Add("@jumlahBarang", MySqlConnector.MySqlDbType.Int32).Value = JumlahBarang;
+                cmd.Parameters.Add("@foto", MySqlConnector.MySqlDbType.LongBlob).Value = foto;
 
                 cmd.ExecuteNonQuery(); //jalankan perintah SQL yang tidak mengembalikan data 
             }
@@ -49,9 +50,9 @@ namespace FORM.Controller
             }
         }
 
-        public void UpdateBarang(string id, string namaBrg, string jmlBrg)
+        public void UpdateBarang(string id, string namaBrg, string jmlBrg, byte[] foto)
         {
-            string update = "UPDATE Barang SET namaBarang=@nama_barang, JumlahBarang=@jumlah_barang WHERE id=@id ";
+            string update = "UPDATE Barang SET namaBarang=@nama_barang, JumlahBarang=@jumlah_barang, foto=@foto WHERE id=@id";
             MySqlConnection conn = GetConn();
             try
             {
@@ -59,14 +60,15 @@ namespace FORM.Controller
                 cmd.Parameters.Add("@id", MySqlConnector.MySqlDbType.VarChar).Value = id;
                 cmd.Parameters.Add("@nama_barang", MySqlConnector.MySqlDbType.VarChar).Value = namaBrg;
                 cmd.Parameters.Add("@jumlah_barang", MySqlConnector.MySqlDbType.VarChar).Value = jmlBrg;
+                cmd.Parameters.Add("@foto", MySqlConnector.MySqlDbType.LongBlob).Value = foto;
+
                 cmd.ExecuteNonQuery();
-                MessageBox.Show("Data Berhasil Diupdate");
+                //MessageBox.Show("Data Berhasil Diupdate");
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Update Barang Gagal: " + ex.Message);
             }
-
         }
 
         public void DeleteBarang(string id)
@@ -83,5 +85,25 @@ namespace FORM.Controller
                 MessageBox.Show("Delete Data Barang Gagal" + ex.Message);
             }
         }
+
+        public DataTable Search(string search)
+        {
+            DataTable data = new DataTable();
+            string query = "SELECT * FROM Barang WHERE CONCAT(id, namaBarang, jumlahBarang) LIKE @search";
+            try
+            {
+                cmd = new MySqlConnector.MySqlCommand(query, GetConn());
+                cmd.Parameters.AddWithValue("@search", "%" + search + "%");
+
+                da = new MySqlDataAdapter(cmd);
+                da.Fill(data);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Terjadi kesalahan: " + ex.Message);
+            }
+            return data;
+        }
+
     }
 }
