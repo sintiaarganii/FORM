@@ -61,13 +61,13 @@ namespace FORM.Controller
         // VALIDASI ID (angka saja, max 3 digit, tanpa spasi)
         public bool ValidationID(string id)
         {
-            if (id == null || id.Trim() == "")
+            if (id == null || id.Trim() == "") //Trim() digunakan untuk menghapus spasi di awal dan akhir string.
             {
                 MessageBox.Show("ID tidak boleh kosong!");
                 return false;
             }
 
-            if (id.Contains(" "))
+            if (id.Contains(" ")) //Contains() digunakan untuk mengecek apakah sebuah string mengandung (memiliki) karakter atau kata tertentu.
             {
                 MessageBox.Show("ID tidak boleh mengandung spasi!");
                 return false;
@@ -81,7 +81,7 @@ namespace FORM.Controller
 
             foreach (char c in id)
             {
-                if (!char.IsDigit(c))
+                if (!char.IsDigit(c)) //untuk memeriksa apakah karakter yg diinput adalah digit
                 {
                     MessageBox.Show("ID hanya boleh berisi angka!");
                     return false;
@@ -152,3 +152,12 @@ namespace FORM.Controller
         }
     }
 }
+
+
+/*IsDigit → apakah angka
+
+IsAsciiDigit → hanya ASCII 0–9
+
+IsLetter → apakah huruf
+
+IsLetterOrDigit → huruf atau angka*/
